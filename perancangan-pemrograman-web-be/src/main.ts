@@ -10,7 +10,7 @@ async function bootstrap() {
   app.use(helmet());
 
   // TODO: TP Soal 3 - baca origin CORS dari environment variable
-  app.enableCors({ origin: 'http://localhost:5173' });
+  app.enableCors({ origin: process.env.CORS_ORIGIN ?? 'http://localhost:5173' });
 
   app.useGlobalPipes(
     new ValidationPipe({
